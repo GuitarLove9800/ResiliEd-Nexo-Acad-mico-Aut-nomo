@@ -98,5 +98,82 @@ Un prototipo funcional desplegado y operativo en entorno local (`localhost` / LA
 | **RNF-07** | Confiabilidad y Precisión Horaria | Integridad referencial y reloj centralizado del servidor. | 100% de tablas transaccionales con `FOREIGN KEY` y `TIMESTAMP` (`YYYY-MM-DD HH:MM:SS`). |
 | **RNF-08** | Mantenibilidad y Control de Versiones | Separación modular y versionado en GitHub. | 3 directorios (`frontend`, `backend`, `database`) e integración por ramas hacia `main`. |
 
+## 7. Alcance y Limitaciones
 
-## abajo de esto pones tu parte Daniel y despues borras este mensaje 
+### Dentro del alcance
+* Despliegue de prototipo funcional en entorno local (`localhost`) y red de área local (LAN) sin costos de *hosting* ni licencias.
+* Autenticación básica contra MySQL con distinción estricta entre roles **Profesor** y **Estudiante**.
+* Tablero de avisos prioritarios con orden cronológico inverso.
+* Módulo de asignaciones y entrega de archivos ligeros (`.pdf` o `.zip`, máx. 10 MB) con *timestamp* del servidor y comprobante digital.
+* Interfaz web responsiva adaptable a computadoras y dispositivos móviles conectados a la red escolar.
+
+### Fuera del alcance (Limitaciones)
+1. **Infraestructura física y servidores dedicados:** Excluido por falta de presupuesto e instalaciones para hardware empresarial (rack, UPS, climatización y enlace dedicado).
+2. **Acceso desde internet público (desde casa):** La plataforma opera estrictamente en la red LAN del plantel; exponerla a internet requeriría certificados SSL dedicados, WAF, protección anti-DDoS e inversión fuera del alcance.
+3. **Streaming de video y videoconferencias:** Excluido por saturación de hardware local y complejidad de protocolos WebRTC/UDP.
+4. **Chat instantáneo y mensajería síncrona:** Excluido por limitación curricular de primer cuatrimestre y plazo de 4 semanas.
+
+---
+
+## 8. Descripción General de la Solución
+
+**ResiliEd** es una aplicación web responsiva de arquitectura **cliente-servidor ligera**. Los dispositivos de docentes y estudiantes (clientes) se conectan mediante navegador web a través de peticiones HTTP hacia la IP local del servidor **Node.js**.
+
+El sistema se organiza en cuatro módulos principales:
+1. **Autenticación y Control de Acceso:** Validación de credenciales con *hashing* y redirección por rol.
+2. **Avisos Prioritarios:** Publicación docente y consulta cronológica estudiantil.
+3. **Gestión y Entrega de Tareas:** Alta de asignaciones, doble validación de archivos (cliente y servidor) y resguardo físico en `/uploads/`.
+4. **Certificación y Comprobantes:** Registro de marca de tiempo oficial en MySQL y emisión del acuse digital verificable.
+
+---
+
+## 9. Organización de Actividades y Responsabilidades
+
+### Cronograma priorizado (4 semanas)
+
+| N.° | Actividad | Prioridad | Dependencia | Fechas Estimadas |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | Configuración del repositorio GitHub (ramas) y estructura modular (`frontend`, `backend`, `database`). | Alta | Ninguna | 24 nov – 25 nov 2026 |
+| 2 | Modelado relacional e implementación de scripts de tablas en MySQL. | Alta | Act. 1 | 26 nov – 28 nov 2026 |
+| 3 | Montaje del servidor web local (Node.js) y pruebas de direccionamiento en LAN. | Alta | Act. 1 | 26 nov – 29 nov 2026 |
+| 4 | Endpoints de autenticación (*hashing*), control de roles y cierre de sesión. | Alta | Act. 2, 3 | 30 nov – 03 dic 2026 |
+| 5 | Maquetación responsiva (HTML5/CSS3) del Login, Panel Docente y Panel Estudiantil. | Alta | Act. 1 | 30 nov – 04 dic 2026 |
+| 6 | Módulo de avisos prioritarios (publicación y listado cronológico). | Media | Act. 4, 5 | 05 dic – 08 dic 2026 |
+| 7 | Módulo de asignaciones y carga de archivos (`.pdf`/`.zip`, máx. 10 MB) con *timestamp*. | Alta | Act. 4, 5 | 09 dic – 13 dic 2026 |
+| 8 | Comprobante digital para el alumno y consulta de entregas para el docente. | Media | Act. 7 | 14 dic – 16 dic 2026 |
+| 9 | Pruebas integrales en red LAN sin internet (Chrome, Firefox, Edge y móviles). | Baja | Act. 6, 8 | 17 dic – 19 dic 2026 |
+| 10 | Corrección de errores finales, documentación y cierre del prototipo. | Baja | Act. 9 | 20 dic – 21 dic 2026 |
+
+### Distribución de responsabilidades
+
+| Integrante | Rol Principal | Responsabilidades |
+| :--- | :--- | :--- |
+| **Poot Vázquez Emmanuel Alexander** | Frontend Developer / UI & Local Infrastructure | Diseño responsivo (HTML5/CSS3), maquetación de paneles y formularios, validaciones en cliente (JS), configuración del servidor local y direccionamiento en red LAN, pruebas multi-navegador. |
+| **Romero Laynas Daniel** | Backend Developer & Database Integration | Modelado relacional en MySQL con llaves foráneas, lógica de servidor en Node.js y endpoints HTTP, *hashing* de contraseñas, consultas SQL parametrizadas, gestión de archivos físicos y *timestamps*. |
+
+---
+
+## 10. Tecnologías Utilizadas, Ciclo de Vida y Metodología
+
+* **Frontend:** HTML5 semántico, CSS3 adaptable (`@media`) y JavaScript (ES6+).
+* **Backend:** Node.js (unificando JavaScript entre cliente y servidor).
+* **Base de Datos:** MySQL con llaves foráneas y consultas parametrizadas.
+* **Control de Versiones:** Git y GitHub.
+* **Ciclo de Vida del Software:** Aplicado de forma estructurada en cinco fases: Análisis de requerimientos (Act. 11), Diseño y planificación (Act. 12), Implementación modular, Pruebas locales y Documentación final (Act. 14).
+* **Metodología de Trabajo:** Enfoque **iterativo e incremental** apoyado en entregas parciales por módulo, reuniones de sincronización de 15 minutos dos veces por semana y gestión de ramas en GitHub (`main`, `feature/emmanuel`, `feature/daniel`) integradas mediante **Pull Requests**.
+
+---
+
+## 11. Pruebas y Estado del Proyecto
+
+* **Funcionalidades verificadas:** Inicio de sesión con distinción de roles, visualización cronológica de avisos, validación de extensiones (`.pdf`/`.zip`) y rechazo de formatos inválidos, control de peso máximo de 10 MB, generación de marca de tiempo oficial y emisión de comprobante digital.
+* **Errores detectados y corregidos:** Ajuste de diseño responsivo para evitar desbordamiento horizontal en pantallas móviles de 360 px y validación doble (cliente y servidor) para impedir envíos vacíos.
+* **Posibles mejoras futuras:** Incorporación de descarga masiva de entregas para el docente, respaldo automático programado de la base de datos local y notificaciones en tiempo real dentro de la LAN.
+
+---
+
+## 12. Conclusión
+
+El desarrollo de **ResiliEd: Nexo Académico Autónomo** demuestra que es posible mitigar la dependencia hacia plataformas propietarias en la nube mediante una solución de software ligera, acotada a las capacidades de primer cuatrimestre y completamente operativa en la red local del plantel.
+
+A lo largo de las actividades 09, 11, 12 y 14 se consolidó la aplicación práctica del ciclo de vida del software, el diseño modular cliente-servidor, las pruebas funcionales y el trabajo colaborativo en GitHub con ramas y Pull Requests, sentando una base técnica sólida para continuar escalando el prototipo en futuros cuatrimestres.
